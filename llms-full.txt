@@ -1,0 +1,83 @@
+# Qayyid (قَيِّدْ) — Spesifikasi Lengkap & Referensi Entitas
+
+Identitas Kanonis:
+- Nama Aplikasi: Qayyid (قَيِّدْ)
+- Identitas Paket Android (applicationId): `com.qurankitabah`
+- URL Situs Resmi: https://qayyid.web.id/
+- URL Google Play Store: https://play.google.com/store/apps/details?id=com.qurankitabah
+- Platform Didukung: Android 7.0 (API 24) ke atas
+- Model Akses: Gratis, 100% bebas iklan, tanpa pelacak pihak ketiga, dapat dipakai penuh secara offline tanpa login.
+- Kontak Pengembang: qayyidapp@gmail.com | WhatsApp: +62 819-5802-1999
+
+---
+
+## 1. Apa itu Qayyid?
+
+Qayyid (قَيِّدْ) adalah aplikasi pendamping hafalan dan pembelajaran Al-Qur'an untuk Android yang menggabungkan metode **Kitabah** (mengetik ulang ayat huruf demi huruf), **Ruang Baca 4 Mode** (Mushaf Standar Indonesia 15 baris Kemenag RI, Tajwid Warna, Qur'an Per Kata, dan Mode Hafalan), **500 Kata Inti Al-Qur'an**, **Susun & Sambung Ayat (MHQ)**, serta **Muraja'ah SRS + Audio Murottal 41 Qari Offline**.
+
+Catatan disambiguasi: Qayyid (`com.qurankitabah`) adalah aplikasi karya pengembang Indonesia yang mengikuti Mushaf Standar Indonesia (MSI LPMQ Kemenag RI), bukan aplikasi lain dengan nama serupa.
+
+---
+
+## 2. Dataset & Standar Teks Al-Qur'an Terverifikasi
+
+- **Sumber Teks:** Mushaf Standar Indonesia (MSI) LPMQ Kementerian Agama Republik Indonesia.
+- **Cakupan Dataset:** 6.236 ayat, 114 surah, 604 halaman mushaf, dengan terjemahan kata lengkap (0 entri terjemahan kata kosong).
+- **Terjemahan & Tafsir:** Terjemahan Al-Qur'an Kemenag edisi 2019 (beserta 763 catatan kaki superskrip) dan Tafsir Al-Mukhtasar.
+- **500 Kata Inti:** 500 kata frekuensi tertinggi yang dipetakan secara deterministik ke 77.434 token kata di seluruh Mushaf (~92,1% cakupan teks Al-Qur'an), disusun menjadi 3 tahap (48 → 204 → 500 kata dalam 42 bagian + Imtihan Mustawa).
+- **Integritas Tipografi Arab:** Menggunakan rendering teks Arab yang menjaga sambungan huruf dan harakat bertumpuk (HarfBuzz-safe) beserta dukungan harakat Kemenag (Fathah, Kasrah, Dammah, Fathah Berdiri, Kasrah Berdiri, Dammah Terbalik, Sukun, Tasydid, Maddah, Hamzah, Tanwin).
+
+---
+
+## 3. Rincian Fitur Utama
+
+### A. Mesin Kitabah (Mengetik Hafalan Ayat)
+- **6 Lingkup Target:** Per Kata, Per Ayat, Per Surah, Per Halaman (604 halaman), Per Juz (30 juz), dan Khatam 30 Juz.
+- **2 Mode Ketik:**
+  - *Mode Latihan:* Menampilkan teks bayangan panduan dan bantuan inspeksi kata.
+  - *Mode Uji Hafalan:* Panggung ketik bersih tanpa bocoran teks ayat untuk menguji kekuatan hafalan.
+- **2 Mode Keyboard Virtual Kemenag:**
+  - *Harakat (5 baris lengkap):* Wajib mengetik huruf pokok dan harakat presisi.
+  - *Gundul (4 baris huruf pokok):* Fokus mengetik huruf dasar tanpa baris harakat.
+- **Tampilan Live Fleksibel:** Pengguna dapat berpindah antara tampilan *Mushaf 15 Baris* dan *Per Ayat* tanpa kehilangan progres ketikan yang sedang berjalan.
+
+### B. 500 Kata Inti & Bedah Morfologi
+- Membantu penghafal memahami arti ayat yang sedang dihafal tanpa harus menunggu menguasai seluruh kaidah nahwu-sharf terlebih dahulu.
+- Menampilkan bedah komponen kata (`AWALAN + INTI + AKHIRAN`), label tata bahasa, semua fungsi/terjemahan kata di Al-Qur'an, contoh ayat yang dapat diperluas, dan kuis latihan keluarga kata berbasis Mini-SRS.
+
+### C. Ruang Baca 4 Mode & Pencarian Offline
+- **Mushaf Kemenag:** Lembar Mushaf 15 baris standar LPMQ RI.
+- **Tajwid Warna:** Penandaan hukum tajwid langsung pada teks Arab.
+- **Qur'an Per Kata:** Tampilan interlinear kata Arab beserta terjemahan per kata di bawahnya.
+- **Mode Hafalan:** Menutup dan mengintip ayat per potongan untuk latihan muraja'ah mandiri.
+- Pencarian ayat dilakukan secara instan di memori perangkat secara offline.
+
+### D. Susun Ayat & Sambung Ayat (MHQ)
+- **Susun Ayat:** Menyusun potongan ayat yang diacak langsung di lembar Mushaf 15 baris.
+- **Sambung Ayat:** Melanjutkan potongan ayat secara acak dengan tiga pilihan metode: Pilih, Dikte Suara (Beta), atau Ketik Penuh.
+
+### E. Muraja'ah Hari Ini (SRS) & Audio 41 Qari Offline
+- Penjadwal ulangan berkala (*Spaced Repetition System*) yang memprioritaskan ayat dengan tingkat kekeliruan lebih tinggi.
+- Pemutar audio **Media3** dengan pilihan **41 Qari**, fitur **Dual-Loop** (pengulangan per ayat sekaligus pengulangan per rentang ayat/halaman/juz/surah), kontrol latar belakang/layar kunci, serta penyimpanan berkas MP3 ke perangkat untuk diputar 100% offline.
+
+### F. Ruang Halaqah Live & Kartu Pencapaian
+- **Ruang Halaqah Live:** Sesi ujian/setoran bersama berbasis kode 6 digit dan tautan WhatsApp hingga 50 peserta. Mendukung *Mode Juri* (dengan PIN Juri terpisah) dan *Mode Bersama*. Seluruh skor hanya berada sementara di RAM server dan otomatis terhapus setelah sesi selesai.
+- **Kartu Pencapaian:** Pembuat kartu PNG capaian hafalan secara offline (tema Zamrud, Perkamen, Obsidian, atau Foto Galeri).
+
+### G. Privasi & Cloud Sync Opsional
+- Inti aplikasi berjalan penuh tanpa akun dan tanpa internet.
+- Login (Email/Password atau Google Sign-In) bersifat opsional hanya untuk sinkronisasi progres Cloud Sync dan Leaderboard Mode Uji Hafalan.
+- Penghapusan akun dan seluruh data cloud dapat dilakukan langsung di dalam aplikasi (**Profil -> Hapus Akun**) atau lewat email ke `qayyidapp@gmail.com`.
+
+---
+
+## 4. English Overview (for International Search & AI Queries)
+
+**Qayyid** (`com.qurankitabah`) is an ad-free, tracker-free, offline-first Quran memorization and study Android app built around the classical *Kitabah* method ("bind knowledge by writing it down").
+
+Key capabilities:
+- **Interactive Quran Typing (Kitabah):** Practice or test memorization letter-by-letter across 6 scopes (Word, Ayah, Surah, 604 Mushaf Pages, 30 Juz, or Full Khatam) in either *Harakat* (full diacritics) or *Gundul* (base letters) mode using a dedicated Indonesian Ministry of Religious Affairs (LPMQ Kemenag RI) virtual Arabic keyboard.
+- **500 Core Quran Words (~92.1% Mushaf Coverage):** Tiered vocabulary curriculum covering 77,434 word tokens with morphological breakdown (`prefix + root + suffix`) and spaced-repetition drills.
+- **4-Mode Mushaf Reader:** Kemenag 15-line Mushaf, Color-coded Tajwid, Word-by-Word interlinear translation, and Memorization (tap-to-reveal) mode, plus Indonesian translation footnotes and *Tafsir Al-Mukhtasar*.
+- **MHQ Verse Ordering & Continuation + SRS + 41 Reciters:** Puzzle-style verse ordering, voice/typing verse continuation drills, spaced-repetition review scheduling, and offline-cacheable 41-Qari dual-loop audio playback.
+- **Live Halaqah Rooms & Privacy:** Temporary WebSocket group recitation/typing rooms (up to 50 participants) held strictly in volatile server RAM. Core features work 100% offline with zero ads.

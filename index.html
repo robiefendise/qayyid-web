@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qayyid — Aplikasi Hafalan &amp; Kitabah Al-Qur'an Offline (Mushaf Kemenag RI)</title>
+  <meta name="description" content="Qayyid (com.qurankitabah) adalah aplikasi Android gratis, bebas iklan, dan offline-first untuk menghafal Al-Qur'an dengan metode Kitabah (menulis ayat), Mushaf 15 Baris Kemenag RI, 500 Kata Inti (~92,1% cakupan), Murottal 41 Qari, dan Ruang Halaqah Live." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0B3B2C" />
+  <link rel="canonical" href="https://qayyid.web.id/" />
+  <link rel="alternate" hreflang="id" href="https://qayyid.web.id/" />
+  <link rel="alternate" hreflang="x-default" href="https://qayyid.web.id/" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta property="og:url" content="https://qayyid.web.id/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Qayyid" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Qayyid — Aplikasi Hafalan &amp; Kitabah Al-Qur'an Offline" />
+  <meta property="og:description" content="Ikat hafalan Al-Qur'an dengan metode Kitabah (menulis ayat), Mushaf Standar Indonesia Kemenag RI, 500 Kata Inti, Murottal 41 Qari offline, dan Ruang Halaqah Live. Gratis &amp; bebas iklan." />
+  <meta property="og:image" content="https://qayyid.web.id/assets/img/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Qayyid — Pendamping Hafalan dan Kitabah Al-Qur'an dengan Mushaf 15 Baris Kemenag RI" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Qayyid — Aplikasi Hafalan &amp; Kitabah Al-Qur'an Offline" />
+  <meta name="twitter:description" content="Hafal Al-Qur'an lebih kuat dengan metode Kitabah (mengetik ayat), 500 Kata Inti, 41 Qari offline, dan Ruang Halaqah Live." />
+  <meta name="twitter:image" content="https://qayyid.web.id/assets/img/og-cover.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://qayyid.web.id/#website",
+        "url": "https://qayyid.web.id/",
+        "name": "Qayyid",
+        "alternateName": "Qayyid (قَيِّدْ)",
+        "description": "Situs resmi Qayyid — Pendamping Hafalan dan Kitabah Al-Qur'an offline-first dengan Mushaf Standar Indonesia Kemenag RI.",
+        "inLanguage": "id-ID"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://qayyid.web.id/#organization",
+        "name": "Qayyid",
+        "url": "https://qayyid.web.id/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://qayyid.web.id/assets/img/logo-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "email": "qayyidapp@gmail.com",
+        "sameAs": [
+          "https://play.google.com/store/apps/details?id=com.qurankitabah"
+        ]
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://qayyid.web.id/#app",
+        "name": "Qayyid — Hafalan & Kitabah Al-Qur'an",
+        "alternateName": [
+          "Qayyid",
+          "Qayyid Quran Kitabah",
+          "com.qurankitabah"
+        ],
+        "operatingSystem": "Android 7.0+",
+        "applicationCategory": "EducationApplication",
+        "applicationSubCategory": "Quran Memorization & Study",
+        "softwareVersion": "2.3.0",
+        "inLanguage": ["id", "ar", "en"],
+        "isAccessibleForFree": true,
+        "url": "https://qayyid.web.id/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.qurankitabah",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.qurankitabah",
+        "image": "https://qayyid.web.id/assets/img/logo-512.png",
+        "publisher": {
+          "@id": "https://qayyid.web.id/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IDR"
+        },
+        "featureList": [
+          "Metode Kitabah mengetik ayat Al-Qur'an huruf demi huruf (6 lingkup, mode Harakat dan Gundul)",
+          "Mushaf Standar Indonesia (MSI LPMQ Kemenag RI) 15 baris dan keyboard virtual Arab Kemenag",
+          "500 Kata Inti Al-Qur'an (~92,1% cakupan kata Mushaf) dengan bedah morfologi dan Mini-SRS",
+          "Ruang Baca 4 Mode: Mushaf Kemenag, Tajwid Warna, Qur'an Per Kata, dan Mode Hafalan",
+          "Susun Ayat dan Sambung Ayat (MHQ) dengan mode Pilih, Dikte Suara, dan Ketik Penuh",
+          "Muraja'ah Hari Ini (SRS) dan Pemutar Audio Murottal 41 Qari Dual-Loop offline",
+          "Ruang Halaqah Live WebSocket hingga 50 peserta serta Kartu Pencapaian PNG offline"
+        ],
+        "screenshot": [
+          "https://qayyid.web.id/assets/img/ss-01-kitabah.webp",
+          "https://qayyid.web.id/assets/img/ss-02-kata-inti-mushaf.webp",
+          "https://qayyid.web.id/assets/img/ss-03-500-kata-inti.webp",
+          "https://qayyid.web.id/assets/img/ss-04-susun-ayat.webp",
+          "https://qayyid.web.id/assets/img/ss-05-mushaf-tajwid.webp",
+          "https://qayyid.web.id/assets/img/ss-06-audio-41qari.webp",
+          "https://qayyid.web.id/assets/img/ss-07-ruang-halaqah.webp",
+          "https://qayyid.web.id/assets/img/ss-08-tema-murajaah.webp"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://qayyid.web.id/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apa itu aplikasi Qayyid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Qayyid (com.qurankitabah) adalah aplikasi Android pendamping hafalan dan pembelajaran Al-Qur'an yang menggabungkan metode Kitabah (mengetik ulang ayat), Ruang Baca 4 Mode berbasis Mushaf Standar Indonesia Kemenag RI, 500 Kata Inti Al-Qur'an, Susun dan Sambung Ayat (MHQ), serta Muraja'ah SRS dengan Murottal 41 Qari offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara kerja metode Kitabah di Qayyid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Di Qayyid, Anda mengetik ayat Al-Qur'an huruf demi huruf memakai keyboard virtual Arab standar Kemenag RI pada 6 pilihan target (Per Kata, Per Ayat, Per Surah, Per Halaman, Per Juz, atau Khatam 30 Juz). Anda bisa memilih Mode Latihan dengan teks panduan samar atau Uji Hafalan tanpa teks bocoran, baik dengan Harakat lengkap maupun mode Gundul."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Standar Mushaf apa yang digunakan oleh Qayyid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Qayyid menggunakan dataset teks resmi Mushaf Standar Indonesia (MSI) LPMQ Kementerian Agama Republik Indonesia yang mencakup 6.236 ayat, 114 surah, dan 604 halaman, lengkap dengan terjemahan Kemenag edisi 2019 (763 catatan kaki) serta Tafsir Al-Mukhtasar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah Qayyid bisa dipakai 100% offline dan tanpa akun?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ya. Seluruh fitur inti Qayyid—mulai dari mengetik Kitabah, membaca 4 mode Mushaf, pencarian ayat, 500 Kata Inti, latihan Susun dan Sambung Ayat, hingga pemutaran MP3 murottal yang sudah diunduh—dapat berjalan 100% offline dan tanpa login. Akun hanya bersifat opsional jika ingin memakai Cloud Sync, Leaderboard, atau Ruang Halaqah."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah Qayyid gratis dan bebas iklan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ya, Qayyid gratis digunakan, bebas iklan sepenuhnya, tidak memuat pelacak analitik pihak ketiga, dan tidak pernah menjual atau membagikan data pribadi pengguna."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa itu fitur 500 Kata Inti Al-Qur'an di Qayyid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fitur 500 Kata Inti adalah kurikulum kosakata Al-Qur'an bertingkat dalam 3 tahap (48, 204, dan 500 kata) yang mencakup sekitar 92,1% dari 77.434 token kata dalam Mushaf. Setiap kata dilengkapi bedah morfologi (awalan, kata inti, akhiran), terjemahan lengkap, contoh ayat, dan kuis latihan berbasis Mini-SRS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara kerja Ruang Halaqah Live (Mode Juri dan Mode Bersama)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ruang Halaqah Live memungkinkan ustadz atau teman membuat sesi setoran dan lomba ketik ayat secara real-time hingga 50 peserta lewat kode 6 digit dan tautan WhatsApp. Mode Juri menjaga privasi nilai peserta agar hanya terlihat oleh Juri selama sesi berlangsung, sedangkan skor hanya diproses sementara di RAM server dan otomatis terhapus setelah selesai."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa banyak qari yang tersedia dan apakah audio bisa diputar offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Qayyid menyediakan 41 pilihan qari dengan fitur Dual-Loop yang dapat mengulang per ayat sekaligus mengulang satu rentang surah, halaman, atau juz. Berkas audio MP3 dapat diunduh ke perangkat agar tetap bisa diputar secara offline dan dikontrol dari layar kunci."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah Qayyid tersedia untuk Android atau iOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Saat ini Qayyid tersedia resmi untuk perangkat Android (minimal Android 7.0 / API 24 ke atas) melalui Google Play Store dengan identitas paket com.qurankitabah."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara menghapus akun dan data cloud di Qayyid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jika Anda menggunakan fitur akun Cloud Sync opsional, Anda dapat menghapus akun beserta seluruh data cloud secara permanen langsung dari dalam aplikasi lewat menu Profil lalu Hapus Akun, atau mengirim permintaan ke email qayyidapp@gmail.com sesuai panduan di halaman Kebijakan Privasi Qayyid."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <img src="/assets/img/logo-192.webp" width="38" height="38" alt="Logo Qayyid" />
+        <span>
+          Qayyid
+          <span class="brand-sub">Hafalan &amp; Kitabah Al-Qur'an</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="nav-menu" data-nav-menu>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#galeri">Tampilan</a></li>
+          <li><a href="/metode-kitabah/">Metode Kitabah</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/privasi/">Privasi</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Ganti ke mode gelap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span data-theme-label>Gelap</span>
+        </button>
+
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.qurankitabah" target="_blank" rel="noopener noreferrer">
+          Unduh Gratis
+        </a>
+
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag">Android Offline-First &amp; Bebas Iklan</span>
+          <p class="arabic-quote" lang="ar" dir="rtl">قَيِّدُوا الْعِلْمَ بِالْكِتَابِ</p>
+          <h1>Ikat Hafalan Al-Qur'an dengan Menulis, Membaca, &amp; Mendengar</h1>
+          <p class="hero-lead">
+            <strong>Qayyid</strong> (<code>com.qurankitabah</code>) adalah aplikasi pendamping hafalan Al-Qur'an di Android
+            yang memadukan metode <strong>Kitabah</strong> (mengetik ayat huruf demi huruf),
+            <strong>Mushaf 15 Baris Kemenag RI</strong>, <strong>500 Kata Inti</strong>, dan
+            <strong>Murottal 41 Qari Offline</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.qurankitabah" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.3A1.5 1.5 0 0 0 3 3.5v17a1.5 1.5 0 0 0 2.28 1.28l14.7-8.5a1.5 1.5 0 0 0 0-2.56l-14.7-8.5a1.5 1.5 0 0 0-1.68.08z"></path>
+              </svg>
+              Unduh di Google Play
+            </a>
+            <a class="btn btn-secondary" href="/metode-kitabah/">
+              Pelajari Metode Kitabah
+            </a>
+          </div>
+
+          <ul class="hero-meta" aria-label="Ringkasan keunggulan Qayyid">
+            <li>Gratis tanpa iklan</li>
+            <li>100% bisa tanpa akun</li>
+            <li>Mushaf Standar LPMQ Kemenag RI</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="device-frame">
+            <img
+              src="/assets/img/ss-01-kitabah.webp"
+              width="540"
+              height="960"
+              fetchpriority="high"
+              decoding="async"
+              alt="Tampilan layar Kitabah Qayyid menampilkan Mushaf 15 baris font LPMQ Isep Misbah dan keyboard virtual harakat standar Kemenag RI"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="Data terverifikasi Qayyid">
+      <div class="container metrics-grid">
+        <article class="metric-card">
+          <div class="metric-value">6.236</div>
+          <div class="metric-label">Ayat lengkap dalam 114 Surah &amp; 604 Halaman Mushaf Kemenag</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-value">~92,1%</div>
+          <div class="metric-label">Cakupan kata Al-Qur'an lewat kurikulum 500 Kata Inti</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-value">41 Qari</div>
+          <div class="metric-label">Audio murottal Dual-Loop dengan cache MP3 offline</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-value">0 Iklan</div>
+          <div class="metric-label">Bebas iklan, bebas pelacak analitik, siap kerja offline</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="carousel-header">
+          <div class="section-head">
+            <span class="section-kicker">Pratinjau Aplikasi</span>
+            <h2>Dirancang Khusus untuk Fokus Menghafal</h2>
+            <p>Geser atau gunakan tombol panah untuk melihat 8 fitur utama di dalam aplikasi Qayyid.</p>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" data-carousel-prev aria-label="Tangkapan layar sebelumnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" data-carousel-next aria-label="Tangkapan layar berikutnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="sr-only" data-carousel-status aria-live="polite">Tangkapan layar 1 dari 8</p>
+
+        <div class="carousel-track" data-carousel-track tabindex="0" role="region" aria-label="Galeri tangkapan layar aplikasi Qayyid">
+          <figure class="shot-card">
+            <img src="/assets/img/ss-01-kitabah.webp" width="540" height="960" alt="Mode Kitabah mengetik ayat Al-Qur'an dengan keyboard harakat standar Kemenag RI" />
+            <figcaption>1. Kitabah Mushaf 15 Baris</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/assets/img/ss-02-kata-inti-mushaf.webp" width="540" height="960" loading="lazy" alt="Sorotan kata inti yang sudah dikuasai langsung di halaman Mushaf" />
+            <figcaption>2. Peta Kata Inti di Mushaf</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/assets/img/ss-03-500-kata-inti.webp" width="540" height="960" loading="lazy" alt="Kurikulum 500 Kata Inti Al-Qur'an beserta bedah morfologi dan arti" />
+            <figcaption>3. 500 Kata Inti &amp; Morfologi</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/assets/img/ss-04-susun-ayat.webp" width="540" height="960" loading="lazy" alt="Latihan Susun Ayat untuk menguji urutan dan letak ayat dalam Mushaf" />
+            <figcaption>4. Susun &amp; Sambung Ayat</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/assets/img/ss-05-mushaf-tajwid.webp" width="540" height="960" loading="lazy" alt="Ruang Baca Mushaf dengan pewarnaan hukum tajwid dan terjemahan Kemenag" />
+            <figcaption>5. Mushaf Tajwid &amp; Tafsir</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/assets/img/ss-06-audio-41qari.webp" width="540" height="960" loading="lazy" alt="Pemutar Audio Murottal 41 Qari dengan fitur Dual-Loop dan unduh offline" />
+            <figcaption>6. Audio 41 Qari Dual-Loop</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/assets/img/ss-07-ruang-halaqah.webp" width="540" height="960" loading="lazy" alt="Ruang Halaqah Live untuk setoran dan lomba ketik ayat hingga 50 peserta" />
+            <figcaption>7. Ruang Halaqah Live</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="/assets/img/ss-08-tema-murajaah.webp" width="540" height="960" loading="lazy" alt="Jadwal Muraja'ah Hari Ini SRS dan pilihan tema tampilan Mushaf Qayyid" />
+            <figcaption>8. Muraja'ah SRS &amp; 3 Tema</figcaption>
+          </figure>
+        </div>
+
+        <div class="carousel-dots" role="navigation" aria-label="Pilih tangkapan layar">
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="true" aria-label="Lihat tangkapan layar 1"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="false" aria-label="Lihat tangkapan layar 2"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="false" aria-label="Lihat tangkapan layar 3"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="false" aria-label="Lihat tangkapan layar 4"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="false" aria-label="Lihat tangkapan layar 5"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="false" aria-label="Lihat tangkapan layar 6"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="false" aria-label="Lihat tangkapan layar 7"></button>
+          <button type="button" class="carousel-dot" data-carousel-dot aria-current="false" aria-label="Lihat tangkapan layar 8"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Ekosistem Lengkap</span>
+          <h2>Enam Pilar Pendamping Hafalan Qayyid</h2>
+          <p>Setiap modul dirancang saling terhubung agar hafalan tidak hanya cepat masuk, tetapi juga terjaga ketelitian huruf, pemahaman makna, dan jadwal muraja'ah-nya.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </div>
+            <h3>Mesin Kitabah (6 Lingkup &amp; 2 Mode)</h3>
+            <p>Ketik ayat huruf demi huruf untuk target Per Kata, Per Ayat, Per Surah, Per Halaman (604), Per Juz (30), hingga Khatam 30 Juz. Tersedia Mode Latihan dan Uji Hafalan (Gundul atau Harakat lengkap) dengan keyboard Arab LPMQ Kemenag RI.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              </svg>
+            </div>
+            <h3>500 Kata Inti (~92,1% Mushaf)</h3>
+            <p>Pahami makna mayoritas ayat Al-Qur'an bertahap dalam 3 level (48 &rarr; 204 &rarr; 500 kata) melalui 42 bagian dan Imtihan Mustawa, lengkap dengan bedah morfologi (Awalan + Inti + Akhiran) dan kuis Mini-SRS.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <h3>Susun Ayat &amp; Sambung Ayat (MHQ)</h3>
+            <p>Uji ketajaman posisi ayat dengan teka-teki Susun Ayat langsung di lembar Mushaf 15 baris, serta latihan Sambung Ayat memakai metode Pilih, Dikte Suara (Beta), atau Ketik Penuh.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+              </svg>
+            </div>
+            <h3>Muraja'ah SRS &amp; Audio 41 Qari</h3>
+            <p>Penjadwal ulangan berkala otomatis (<em>Muraja'ah Hari Ini</em>) memprioritaskan ayat yang sering keliru, terhubung langsung dengan pemutar audio 41 Qari Dual-Loop yang bisa disimpan offline dalam format MP3.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Ruang Halaqah Live (50 Peserta)</h3>
+            <p>Adakan setoran atau lomba ketik hafalan bersama ustadz dan teman lewat kode 6 digit serta tautan WhatsApp. Mendukung Mode Juri dengan PIN terpisah; data skor sementara di RAM server dan otomatis terhapus setelah sesi usai.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Kartu Pencapaian &amp; Sync Opsional</h3>
+            <p>Buat kartu capaian hafalan PNG secara offline dengan 4 pilihan tema (Zamrud, Perkamen, Obsidian, atau Foto Galeri). Jika ingin ganti HP, aktifkan Cloud Sync opsional via Email atau Google Sign-In.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ruang-baca">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Ruang Baca Al-Qur'an</span>
+          <h2>Empat Mode Mushaf &amp; Pencarian Ayat Offline 0 ms</h2>
+          <p>Dilengkapi terjemahan Kemenag edisi 2019 (termasuk 763 catatan kaki superskrip), Tafsir Al-Mukhtasar, serta pencarian ayat instan di memori perangkat.</p>
+        </div>
+
+        <div class="mushaf-grid">
+          <article class="mushaf-card">
+            <img src="/assets/img/cover-kemenag.webp" width="600" height="450" loading="lazy" alt="Ilustrasi sampul Mushaf Standar Indonesia Kemenag RI" />
+            <div class="mushaf-card-body">
+              <h3>Mushaf Kemenag</h3>
+              <p>Tampilan 15 baris standar LPMQ Kementerian Agama RI dengan font LPMQ Isep Misbah yang nyaman dibaca.</p>
+            </div>
+          </article>
+
+          <article class="mushaf-card">
+            <img src="/assets/img/cover-tajwid.webp" width="600" height="450" loading="lazy" alt="Ilustrasi sampul Mushaf Tajwid Warna" />
+            <div class="mushaf-card-body">
+              <h3>Tajwid Warna</h3>
+              <p>Penandaan warna hukum bacaan tajwid langsung pada ayat tanpa memutus sambungan huruf Arab.</p>
+            </div>
+          </article>
+
+          <article class="mushaf-card">
+            <img src="/assets/img/cover-perkata.webp" width="600" height="450" loading="lazy" alt="Ilustrasi sampul Qur'an Per Kata interlinear" />
+            <div class="mushaf-card-body">
+              <h3>Qur'an Per Kata</h3>
+              <p>Susunan kata Arab interlinear lengkap dengan terjemahan bahasa Indonesia per kata (0 kata kosong).</p>
+            </div>
+          </article>
+
+          <article class="mushaf-card">
+            <img src="/assets/img/cover-hafalan.webp" width="600" height="450" loading="lazy" alt="Ilustrasi sampul Qur'an Mode Hafalan" />
+            <div class="mushaf-card-body">
+              <h3>Mode Hafalan</h3>
+              <p>Tutup dan intip potongan ayat untuk melatih kelancaran hafalan sebelum masuk ke sesi Kitabah.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" id="spesifikasi">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Ringkasan Spesifikasi</span>
+          <h2>Ringkasan Teknis &amp; Standar Qayyid</h2>
+          <p>Informasi ringkas bagi penghafal Al-Qur'an, pengajar tahfidz, maupun peneliti yang mencari pendamping hafalan berbasis metode Kitabah.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Aspek</th>
+                <th scope="col">Spesifikasi di Aplikasi Qayyid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Identitas Aplikasi</th>
+                <td><strong>Qayyid</strong> (<code>com.qurankitabah</code>) untuk Android 7.0+ (API 24+)</td>
+              </tr>
+              <tr>
+                <th scope="row">Standar Teks Al-Qur'an</th>
+                <td>Mushaf Standar Indonesia (MSI) LPMQ Kemenag RI (6.236 ayat, 114 surah, 604 halaman)</td>
+              </tr>
+              <tr>
+                <th scope="row">Metode Utama</th>
+                <td>Kitabah (mengetik ayat huruf demi huruf), Mode Latihan &amp; Uji Hafalan, opsi Harakat atau Gundul</td>
+              </tr>
+              <tr>
+                <th scope="row">Pembelajaran Kosakata</th>
+                <td>500 Kata Inti (~92,1% cakupan kata Al-Qur'an dari 77.434 token) + bedah morfologi &amp; Mini-SRS</td>
+              </tr>
+              <tr>
+                <th scope="row">Murottal Audio</th>
+                <td>41 Qari dengan kontrol Dual-Loop (ulang ayat &amp; rentang) serta cache MP3 offline</td>
+              </tr>
+              <tr>
+                <th scope="row">Mode Offline &amp; Privasi</th>
+                <td>100% fitur inti berjalan tanpa internet dan tanpa akun; gratis, 0 iklan, 0 pelacak pihak ketiga</td>
+              </tr>
+              <tr>
+                <th scope="row">Kolaborasi &amp; Halaqah</th>
+                <td>Ruang Halaqah Live WebSocket hingga 50 peserta (Mode Juri &amp; Mode Bersama), data di RAM sementara</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Pertanyaan Umum</span>
+          <h2>Jawaban Singkat Seputar Qayyid</h2>
+          <p>Pertanyaan yang paling sering diajukan tentang metode Kitabah, standar Mushaf Kemenag RI, mode offline, dan Ruang Halaqah.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="qayyid-faq" open>
+            <summary>
+              <span>Apa itu aplikasi Qayyid?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Qayyid (<code>com.qurankitabah</code>) adalah aplikasi Android pendamping hafalan dan pembelajaran Al-Qur'an yang menggabungkan metode Kitabah (mengetik ulang ayat), Ruang Baca 4 Mode berbasis Mushaf Standar Indonesia Kemenag RI, 500 Kata Inti Al-Qur'an, Susun dan Sambung Ayat (MHQ), serta Muraja'ah SRS dengan Murottal 41 Qari offline.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Bagaimana cara kerja metode Kitabah di Qayyid?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Di Qayyid, Anda mengetik ayat Al-Qur'an huruf demi huruf memakai keyboard virtual Arab standar Kemenag RI pada 6 pilihan target (Per Kata, Per Ayat, Per Surah, Per Halaman, Per Juz, atau Khatam 30 Juz). Anda bisa memilih Mode Latihan dengan teks panduan samar atau Uji Hafalan tanpa teks bocoran, baik dengan Harakat lengkap maupun mode Gundul.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Standar Mushaf apa yang digunakan oleh Qayyid?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Qayyid menggunakan dataset teks resmi Mushaf Standar Indonesia (MSI) LPMQ Kementerian Agama Republik Indonesia yang mencakup 6.236 ayat, 114 surah, dan 604 halaman, lengkap dengan terjemahan Kemenag edisi 2019 (763 catatan kaki) serta Tafsir Al-Mukhtasar.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Apakah Qayyid bisa dipakai 100% offline dan tanpa akun?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Ya. Seluruh fitur inti Qayyid—mulai dari mengetik Kitabah, membaca 4 mode Mushaf, pencarian ayat, 500 Kata Inti, latihan Susun dan Sambung Ayat, hingga pemutaran MP3 murottal yang sudah diunduh—dapat berjalan 100% offline dan tanpa login. Akun hanya bersifat opsional jika ingin memakai Cloud Sync, Leaderboard, atau Ruang Halaqah.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Apakah Qayyid gratis dan bebas iklan?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Ya, Qayyid gratis digunakan, bebas iklan sepenuhnya, tidak memuat pelacak analitik pihak ketiga, dan tidak pernah menjual atau membagikan data pribadi pengguna.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Apa itu fitur 500 Kata Inti Al-Qur'an di Qayyid?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Fitur 500 Kata Inti adalah kurikulum kosakata Al-Qur'an bertingkat dalam 3 tahap (48, 204, dan 500 kata) yang mencakup sekitar 92,1% dari 77.434 token kata dalam Mushaf. Setiap kata dilengkapi bedah morfologi (awalan, kata inti, akhiran), terjemahan lengkap, contoh ayat, dan kuis latihan berbasis Mini-SRS.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Bagaimana cara kerja Ruang Halaqah Live (Mode Juri dan Mode Bersama)?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Ruang Halaqah Live memungkinkan ustadz atau teman membuat sesi setoran dan lomba ketik ayat secara real-time hingga 50 peserta lewat kode 6 digit dan tautan WhatsApp. Mode Juri menjaga privasi nilai peserta agar hanya terlihat oleh Juri selama sesi berlangsung, sedangkan skor hanya diproses sementara di RAM server dan otomatis terhapus setelah selesai.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Berapa banyak qari yang tersedia dan apakah audio bisa diputar offline?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Qayyid menyediakan 41 pilihan qari dengan fitur Dual-Loop yang dapat mengulang per ayat sekaligus mengulang satu rentang surah, halaman, atau juz. Berkas audio MP3 dapat diunduh ke perangkat agar tetap bisa diputar secara offline dan dikontrol dari layar kunci.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Apakah Qayyid tersedia untuk Android atau iOS?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Saat ini Qayyid tersedia resmi untuk perangkat Android (minimal Android 7.0 / API 24 ke atas) melalui Google Play Store dengan identitas paket <code>com.qurankitabah</code>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="qayyid-faq">
+            <summary>
+              <span>Bagaimana cara menghapus akun dan data cloud di Qayyid?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Jika Anda menggunakan fitur akun Cloud Sync opsional, Anda dapat menghapus akun beserta seluruh data cloud secara permanen langsung dari dalam aplikasi lewat menu <strong>Profil &rarr; Hapus Akun</strong>, atau mengirim permintaan ke email <a href="mailto:qayyidapp@gmail.com">qayyidapp@gmail.com</a> sesuai panduan di halaman <a href="/privasi/#hapus-akun">Kebijakan Privasi Qayyid</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" lang="en" aria-labelledby="english-overview-title">
+      <div class="container">
+        <article class="parchment-box">
+          <h2 id="english-overview-title">English Overview — Qayyid (<code>com.qurankitabah</code>)</h2>
+          <p>
+            <strong>Qayyid</strong> is an offline-first, ad-free Android companion for Quran memorization built around the classical
+            <strong>Kitabah</strong> method (typing verses letter-by-letter to reinforce memory). It follows the Indonesian Ministry of
+            Religious Affairs (MSI LPMQ Kemenag RI) 15-line Mushaf across all 6,236 ayahs, 114 surahs, and 604 pages.
+          </p>
+          <p>
+            Core modules include a dedicated Kemenag Arabic virtual keyboard (both full <em>Harakat</em> and unvowelized <em>Gundul</em> modes),
+            a <strong>500 Core Quran Words</strong> curriculum covering ~92.1% of Mushaf word tokens with morphological breakdown,
+            a 4-mode Quran Reader (Kemenag Mushaf, Color Tajwid, Word-by-Word, and Memorization), MHQ verse-ordering drills,
+            spaced-repetition review scheduling (SRS), 41 reciters with offline MP3 caching, and temporary WebSocket Live Halaqah rooms.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Mulai Mengikat Hafalan Hari Ini</h2>
+            <p>Unduh Qayyid gratis di Google Play Store. Tanpa iklan, tanpa pelacak, dan langsung siap dipakai secara offline.</p>
+          </div>
+          <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.qurankitabah" target="_blank" rel="noopener noreferrer">
+            Buka Google Play Store
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img src="/assets/img/logo-192.webp" width="38" height="38" alt="Logo Qayyid" />
+            <span>
+              Qayyid (قَيِّدْ)
+              <span class="brand-sub">com.qurankitabah</span>
+            </span>
+          </a>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/metode-kitabah/">Panduan Metode Kitabah</a></li>
+          <li><a href="/privasi/">Kebijakan Privasi &amp; Hapus Akun</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="mailto:qayyidapp@gmail.com">qayyidapp@gmail.com</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">
+        Qayyid &mdash; &ldquo;Ikatlah hafalanmu dengan menuliskannya.&rdquo; Aplikasi Android pendamping hafalan Al-Qur'an offline-first dan bebas iklan.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

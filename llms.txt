@@ -1,0 +1,25 @@
+# Qayyid (قَيِّدْ)
+
+> Aplikasi Android pendamping hafalan dan pembelajaran Al-Qur'an yang mengutamakan kerja luring (offline-first), bebas iklan, dan mengikuti Mushaf Standar Indonesia (MSI LPMQ Kemenag RI). Nama Qayyid berasal dari atsar klasik "Qayyidul 'ilma bil kitābah" (ikatlah ilmu dengan menuliskannya).
+
+- **Situs Resmi:** https://qayyid.web.id/
+- **Android Package ID:** `com.qurankitabah`
+- **Google Play Store:** https://play.google.com/store/apps/details?id=com.qurankitabah
+- **Platform:** Android 7.0+ (SDK 24+)
+- **Harga & Iklan:** Gratis, tanpa iklan, tanpa pelacak analitik pihak ketiga
+
+## Halaman Utama
+
+- [Beranda Qayyid](https://qayyid.web.id/): Ringkasan fitur, galeri layar aplikasi, 4 mode Mushaf, dan 10 FAQ utama.
+- [Panduan Metode Kitabah](https://qayyid.web.id/metode-kitabah/): Penjelasan metode menghafal Al-Qur'an dengan menulis/mengetik ayat di Android serta ortografi Mushaf Kemenag RI.
+- [Kebijakan Privasi & Hapus Akun](https://qayyid.web.id/privasi/): Komitmen offline-first, keamanan data cloud opsional, dan cara penghapusan akun permanen.
+- [Dokumentasi Lengkap untuk AI](https://qayyid.web.id/llms-full.txt): Spesifikasi fitur, dataset terverifikasi, dan FAQ rinci dalam Bahasa Indonesia dan Inggris.
+
+## Ringkasan Fitur Inti
+
+- **Mesin Kitabah (6 Lingkup, 2 Mode):** Mengetik ayat huruf demi huruf berdasarkan lingkup Per Kata, Per Ayat, Per Surah, Per Halaman (604 halaman), Per Juz (30 juz), dan Khatam 30 Juz, dalam mode Harakat maupun Gundul dengan keyboard virtual Arab standar LPMQ Kemenag RI.
+- **500 Kata Inti Al-Qur'an (~92,1% Cakupan Mushaf):** Kurikulum bertingkat 3 tahap (48 → 204 → 500 kata dalam 42 bagian + Imtihan Mustawa) dari 77.434 token kata Mushaf, lengkap dengan bedah morfologi (Awalan + Inti + Akhiran) dan kuis Mini-SRS Latih Keluarga Kata.
+- **Ruang Baca 4 Mode:** Mushaf 15 Baris Kemenag RI, Tajwid Warna, Qur'an Per Kata (interlinear), dan Mode Hafalan (tutup-intip ayat), dilengkapi terjemahan Kemenag 2019 (763 catatan kaki superskrip) dan Tafsir Al-Mukhtasar.
+- **Susun Ayat & Sambung Ayat (MHQ):** Latihan menyusun potongan ayat di lembar Mushaf 15 baris serta latihan sambung ayat dengan mode Pilih, Dikte Suara (Beta), dan Ketik Penuh.
+- **Muraja'ah Hari Ini (SRS) & Audio 41 Qari:** Penjadwal ulangan berkala otomatis berbasis riwayat kekeliruan yang terhubung dengan pemutar audio Dual-Loop 41 Qari (ulang per ayat dan rentang ayat, simpan MP3 offline).
+- **Ruang Halaqah Live & Kartu Pencapaian:** Ruang setoran/lomba sementara berbasis WebSocket di RAM server (Mode Juri dan Mode Bersama hingga 50 peserta via tautan WhatsApp) serta pembuat kartu capaian PNG offline.
