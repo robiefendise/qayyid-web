@@ -52,22 +52,37 @@
   }
 
   const navToggle = document.querySelector("[data-nav-toggle]");
-  const navMenu = document.querySelector("[data-nav-menu]");
+  const navMenu =
+    document.querySelector("[data-nav-menu]") ||
+    document.getElementById("nav-menu") ||
+    document.querySelector(".nav-links");
 
   function closeMenu() {
     if (!navToggle || !navMenu) return;
     navMenu.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Buka menu navigasi");
   }
 
   if (navToggle && navMenu) {
     navToggle.addEventListener("click", () => {
       const opened = navMenu.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(opened));
+      navToggle.setAttribute("aria-label", opened ? "Tutup menu navigasi" : "Buka menu navigasi");
     });
 
     navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        navMenu.classList.contains("is-open") &&
+        !navMenu.contains(event.target) &&
+        !navToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
     });
 
     document.addEventListener("keydown", (event) => {

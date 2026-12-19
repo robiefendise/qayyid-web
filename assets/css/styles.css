@@ -1041,15 +1041,9 @@ code {
   .mushaf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 720px) {
   .nav-toggle {
     display: inline-flex;
-  }
-
-  .nav-cta {
-    display: none;
   }
 
   .nav-links {
@@ -1057,10 +1051,12 @@ code {
     position: absolute;
     left: 16px;
     right: 16px;
-    top: 74px;
+    top: calc(100% + 6px);
+    z-index: 120;
     flex-direction: column;
     align-items: stretch;
     padding: 12px;
+    border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
     background: var(--bg-surface);
     box-shadow: var(--shadow-hero);
@@ -1068,6 +1064,16 @@ code {
 
   .nav-links.is-open {
     display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-cta {
+    display: none;
   }
 
   .feature-grid,
