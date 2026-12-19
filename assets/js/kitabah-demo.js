@@ -112,17 +112,31 @@
     updateStats();
   }
 
+  const keyButtons = new Map();
+
+  function pulseKeyButton(action) {
+    const btn = keyButtons.get(action);
+    if (!btn) return;
+    btn.classList.add("is-pressed");
+    window.setTimeout(() => btn.classList.remove("is-pressed"), 130);
+  }
+
   function createKeyButton(label, action, extraClass) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = extraClass ? `kbd-key ${extraClass}` : "kbd-key";
     btn.textContent = label;
-    btn.addEventListener("click", () => handleKey(action));
+    btn.addEventListener("click", () => {
+      pulseKeyButton(action);
+      handleKey(action);
+    });
+    keyButtons.set(action, btn);
     return btn;
   }
 
   function renderKeyboard() {
     kbdEl.textContent = "";
+    keyButtons.clear();
 
     const rows = [];
     if (scriptMode === "harakat") {
@@ -287,13 +301,16 @@
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key === "Backspace") {
       event.preventDefault();
+      pulseKeyButton("BACK");
       handleKey("BACK");
     } else if (event.key === " ") {
       if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
       event.preventDefault();
+      pulseKeyButton(" ");
       handleKey(" ");
     } else if (event.key.length === 1 && /[\u0600-\u06ff]/.test(event.key)) {
       event.preventDefault();
+      pulseKeyButton(event.key);
       handleKey(event.key);
     }
   });

@@ -76,69 +76,110 @@
   }
 
   const track = document.querySelector("[data-carousel-track]");
-  if (!track) return;
+  if (track) {
+    const slides = Array.from(track.querySelectorAll(".shot-card"));
+    const dots = Array.from(document.querySelectorAll("[data-carousel-dot]"));
+    const prevBtn = document.querySelector("[data-carousel-prev]");
+    const nextBtn = document.querySelector("[data-carousel-next]");
+    const liveStatus = document.querySelector("[data-carousel-status]");
+    let activeIndex = 0;
 
-  const slides = Array.from(track.querySelectorAll(".shot-card"));
-  const dots = Array.from(document.querySelectorAll("[data-carousel-dot]"));
-  const prevBtn = document.querySelector("[data-carousel-prev]");
-  const nextBtn = document.querySelector("[data-carousel-next]");
-  const liveStatus = document.querySelector("[data-carousel-status]");
-  let activeIndex = 0;
-
-  function updateIndicators(index) {
-    activeIndex = Math.max(0, Math.min(index, slides.length - 1));
-    dots.forEach((dot, idx) => {
-      dot.setAttribute("aria-current", idx === activeIndex ? "true" : "false");
-    });
-    if (liveStatus) {
-      liveStatus.textContent = `Tangkapan layar ${activeIndex + 1} dari ${slides.length}`;
-    }
-  }
-
-  function scrollToSlide(index) {
-    const targetIndex = Math.max(0, Math.min(index, slides.length - 1));
-    const slide = slides[targetIndex];
-    if (!slide) return;
-    slide.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-    updateIndicators(targetIndex);
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => scrollToSlide(activeIndex - 1));
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => scrollToSlide(activeIndex + 1));
-  }
-
-  dots.forEach((dot, idx) => {
-    dot.addEventListener("click", () => scrollToSlide(idx));
-  });
-
-  track.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      scrollToSlide(activeIndex - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      scrollToSlide(activeIndex + 1);
-    }
-  });
-
-  let scrollTimer;
-  track.addEventListener("scroll", () => {
-    window.clearTimeout(scrollTimer);
-    scrollTimer = window.setTimeout(() => {
-      const trackRect = track.getBoundingClientRect();
-      let closest = 0;
-      let minDist = Infinity;
-      slides.forEach((slide, idx) => {
-        const dist = Math.abs(slide.getBoundingClientRect().left - trackRect.left);
-        if (dist < minDist) {
-          minDist = dist;
-          closest = idx;
-        }
+    function updateIndicators(index) {
+      activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+      dots.forEach((dot, idx) => {
+        dot.setAttribute("aria-current", idx === activeIndex ? "true" : "false");
       });
-      updateIndicators(closest);
-    }, 80);
-  });
+      if (liveStatus) {
+        liveStatus.textContent = `Tangkapan layar ${activeIndex + 1} dari ${slides.length}`;
+      }
+    }
+
+    function scrollToSlide(index) {
+      const targetIndex = Math.max(0, Math.min(index, slides.length - 1));
+      const slide = slides[targetIndex];
+      if (!slide) return;
+      slide.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+      updateIndicators(targetIndex);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => scrollToSlide(activeIndex - 1));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => scrollToSlide(activeIndex + 1));
+    }
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener("click", () => scrollToSlide(idx));
+    });
+
+    track.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        scrollToSlide(activeIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        scrollToSlide(activeIndex + 1);
+      }
+    });
+
+    let scrollTimer;
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        const trackRect = track.getBoundingClientRect();
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, idx) => {
+          const dist = Math.abs(slide.getBoundingClientRect().left - trackRect.left);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = idx;
+          }
+        });
+        updateIndicators(closest);
+      }, 80);
+    });
+  }
+
+  // Scroll-reveal 60fps tanpa layout thrashing (batch baca dulu, baru tulis kelas)
+  const revealTargets = Array.from(
+    document.querySelectorAll(
+      ".metric-card, .feature-card, .mushaf-card, .hub-card, .stage-card, .release-item, .cta-banner, .parchment-box"
+    )
+  );
+  if (revealTargets.length > 0 && "IntersectionObserver" in window) {
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const viewportH = window.innerHeight || 800;
+    const rects = revealTargets.map((el) => el.getBoundingClientRect());
+    const belowFold = [];
+
+    revealTargets.forEach((el, idx) => {
+      el.setAttribute("data-reveal", "");
+      if (rects[idx].top < viewportH * 0.94) {
+        el.classList.add("is-visible");
+      } else {
+        if (!reducedMotion) {
+          el.style.setProperty("--reveal-delay", `${(belowFold.length % 4) * 60}ms`);
+        }
+        belowFold.push(el);
+      }
+    });
+
+    if (belowFold.length > 0) {
+      root.classList.add("js-motion");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      );
+      belowFold.forEach((el) => observer.observe(el));
+    }
+  }
 })();

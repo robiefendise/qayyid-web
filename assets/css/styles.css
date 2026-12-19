@@ -2,8 +2,13 @@
    Qayyid Web — Noble Sanctuary Design System (Light: Mushaf Paper | Dark: Obsidian)
    ========================================================================== */
 
+@view-transition {
+  navigation: auto;
+}
+
 :root {
   color-scheme: light dark;
+  interpolate-size: allow-keywords;
 
   --bg-canvas: #FCFBF9;
   --bg-surface: #FFFFFF;
@@ -154,15 +159,29 @@ a {
   margin-inline: auto;
 }
 
-/* ---------- Header / Navbar ---------- */
+/* ---------- Header / Navbar (Glassmorphism + Reduced-Transparency Fallback) ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--hairline);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 -1px 0 var(--hairline);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: var(--bg-surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .nav-bar {
@@ -249,12 +268,16 @@ a {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 180ms ease, transform 120ms ease;
+  transition: background-color 180ms ease, transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .icon-btn:hover {
   background: var(--emerald-soft);
   color: var(--emerald-text);
+}
+
+.icon-btn:active {
+  transform: scale(0.97);
 }
 
 .nav-toggle {
@@ -274,10 +297,15 @@ a {
   font-size: 0.9rem;
   box-shadow: var(--shadow-card);
   white-space: nowrap;
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
 }
 
 .nav-cta:hover {
   filter: brightness(1.06);
+}
+
+.nav-cta:active {
+  transform: scale(0.97);
 }
 
 /* ---------- Buttons ---------- */
@@ -295,11 +323,11 @@ a {
   text-decoration: none;
   cursor: pointer;
   border: 0;
-  transition: transform 120ms ease, box-shadow 180ms ease, filter 180ms ease;
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -754,12 +782,24 @@ a {
 
 .faq-chevron {
   flex-shrink: 0;
-  transition: transform 200ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   color: var(--emerald-text);
 }
 
 .faq-item[open] .faq-chevron {
   transform: rotate(180deg);
+}
+
+.faq-item::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition: block-size 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, content-visibility 260ms allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
 }
 
 .faq-answer {
@@ -1351,15 +1391,117 @@ code {
   }
 }
 
+/* ---------- 60fps Compositor Animations & Tactile Micro-Interactions ---------- */
+@keyframes heroSettle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-visual .device-frame {
+  animation: heroSettle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.metric-card,
+.shot-card,
+.feature-card,
+.mushaf-card,
+.hub-card {
+  position: relative;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.metric-card::after,
+.shot-card::after,
+.feature-card::after,
+.mushaf-card::after,
+.hub-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 14px 30px rgba(11, 59, 44, 0.14);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.feature-card:hover,
+.mushaf-card:hover,
+.hub-card:hover {
+  transform: translateY(-3px);
+}
+
+.metric-card:hover::after,
+.shot-card:hover::after,
+.feature-card:hover::after,
+.mushaf-card:hover::after,
+.hub-card:hover::after {
+  opacity: 1;
+}
+
+.feature-icon svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feature-card:hover .feature-icon svg {
+  transform: scale(1.08);
+}
+
+.kbd-key {
+  transition: transform 100ms cubic-bezier(0.22, 1, 0.36, 1), background-color 120ms ease, color 120ms ease;
+}
+
+.kbd-key.is-pressed {
+  transform: translateY(1.5px) scale(0.96);
+  background: var(--emerald-soft);
+  color: var(--emerald-text);
+  box-shadow: 0 1px 0 rgba(20, 24, 22, 0.16);
+}
+
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Tiered Reduced Motion (Accessible Animation) ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  /* Tier 1: Matikan gerak spasial / parallax / translate */
+  .hero-visual .device-frame {
+    animation: none;
+  }
+
+  .metric-card:hover,
+  .shot-card:hover,
+  .feature-card:hover,
+  .mushaf-card:hover,
+  .hub-card:hover,
+  .feature-card:hover .feature-icon svg {
+    transform: none;
+  }
+
+  .faq-item::details-content {
+    transition: opacity 160ms ease;
+  }
+
+  /* Tier 2: Turunkan scroll-reveal menjadi fade halus <= 200ms tanpa geser */
+  .js-motion [data-reveal] {
+    transform: none;
+    transition: opacity 160ms ease;
+    transition-delay: 0ms;
   }
 }
