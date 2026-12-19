@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coba Demo Kitabah Al-Qur'an Online (QS. Al-Ikhlas) — Qayyid</title>
+  <meta name="description" content="Coba langsung simulasi metode Kitabah (mengetik ayat Al-Qur'an huruf demi huruf) pada QS. Al-Ikhlas dengan keyboard virtual Arab standar Kemenag RI langsung di browser." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0B3B2C" />
+  <link rel="canonical" href="https://qayyid.web.id/coba/" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+
+  <meta property="og:url" content="https://qayyid.web.id/coba/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Qayyid" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Coba Demo Kitabah Al-Qur'an Online (QS. Al-Ikhlas) — Qayyid" />
+  <meta property="og:description" content="Rasakan sensasi menghafal Al-Qur'an dengan mengetik ayat (Mode Latihan &amp; Uji Hafalan, Gundul &amp; Harakat) langsung dari browser." />
+  <meta property="og:image" content="https://qayyid.web.id/assets/img/og-cover.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/kitabah-demo.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://qayyid.web.id/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Coba Demo Kitabah",
+            "item": "https://qayyid.web.id/coba/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://qayyid.web.id/coba/#demo",
+        "name": "Demo Mini Kitabah Qayyid (QS. Al-Ikhlas)",
+        "url": "https://qayyid.web.id/coba/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IDR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apa saja yang bisa dicoba di Demo Mini Kitabah ini?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anda dapat mencoba langsung mengetik 4 ayat QS. Al-Ikhlas dengan pilihan Mode Latihan atau Uji Hafalan serta mode Gundul atau Harakat lengkap memakai tata letak keyboard virtual standar Kemenag RI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara membuka seluruh 114 surah dan 604 halaman Mushaf?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seluruh 6.236 ayat, 114 surah, 604 halaman Mushaf 15 baris, 500 Kata Inti, Audio 41 Qari offline, dan Ruang Halaqah tersedia gratis tanpa iklan di aplikasi Android Qayyid (com.qurankitabah) pada Google Play Store."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah demo web ini memerlukan koneksi server atau akun?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tidak. Demo Kitabah ini berjalan 100% di browser perangkat Anda tanpa perlu login atau mengirim data ketikan ke server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <img src="/assets/img/logo-192.webp" width="38" height="38" alt="Logo Qayyid" />
+        <span>
+          Qayyid
+          <span class="brand-sub">Hafalan &amp; Kitabah Al-Qur'an</span>
+        </span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="nav-menu" data-nav-menu>
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/coba/" aria-current="page">Coba Kitabah</a></li>
+          <li><a href="/500-kata-inti/">500 Kata Inti</a></li>
+          <li><a href="/metode-kitabah/">Metode Kitabah</a></li>
+          <li><a href="/rilis/">Rilis</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Ganti ke mode gelap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span data-theme-label>Gelap</span>
+        </button>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.qurankitabah" target="_blank" rel="noopener noreferrer">
+          Unduh Gratis
+        </a>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span>Coba Demo Kitabah</span>
+        </nav>
+        <h1>Coba Langsung Metode Kitabah: QS. Al-Ikhlas (Ayat 1&ndash;4)</h1>
+        <p class="hero-lead">
+          Rasakan cara kerja <strong>Qayyid</strong> langsung di browser: ketik ayat huruf demi huruf memakai tata letak keyboard Arab
+          <strong>Kemenag RI</strong>. Hijau berarti tepat, merah berarti ada huruf atau harakat keliru.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="demo-shell" data-kitabah-demo>
+          <div class="demo-toolbar">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <div class="seg-group" role="group" aria-label="Pilih mode sesi">
+                <button type="button" class="seg-btn" data-session-mode="latihan" aria-pressed="true">Mode Latihan</button>
+                <button type="button" class="seg-btn" data-session-mode="uji" aria-pressed="false">Uji Hafalan</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="Pilih mode huruf">
+                <button type="button" class="seg-btn" data-script-mode="gundul" aria-pressed="true">Gundul</button>
+                <button type="button" class="seg-btn" data-script-mode="harakat" aria-pressed="false">Harakat</button>
+              </div>
+            </div>
+
+            <div class="demo-stats">
+              <span data-demo-ayah-label>QS. Al-Ikhlas : 1/4</span>
+              <span data-demo-accuracy>Akurasi 100%</span>
+            </div>
+          </div>
+
+          <div class="kitabah-stage">
+            <p class="kitabah-ayah" lang="ar" dir="rtl" data-demo-stage aria-live="polite"></p>
+            <p class="kitabah-translation" data-demo-translation></p>
+          </div>
+
+          <div class="kitabah-actions">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="btn btn-secondary" data-demo-hint>Bantuan (Intip 1 Huruf)</button>
+              <button type="button" class="btn btn-secondary" data-demo-reset>Ulangi Surah</button>
+            </div>
+            <span style="font-size: 0.875rem; color: var(--text-muted);" data-demo-feedback>Ketuk tombol di bawah atau ketik lewat keyboard Anda.</span>
+          </div>
+
+          <div class="kbd-wrap" data-demo-keyboard aria-label="Keyboard virtual Arab Kemenag RI"></div>
+
+          <div class="demo-complete" data-demo-complete hidden>
+            <h2 style="margin: 0 0 8px; font-size: 1.35rem;">Alhamdulillah, QS. Al-Ikhlas Selesai!</h2>
+            <p style="margin: 0 0 16px;" data-demo-summary></p>
+            <div class="hero-cta-row" style="margin: 0;">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.qurankitabah" target="_blank" rel="noopener noreferrer">
+                Lanjut 114 Surah di Aplikasi Qayyid
+              </a>
+              <button type="button" class="btn btn-secondary" data-demo-restart>Latihan Lagi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Tentang Demo Ini</span>
+          <h2>Pertanyaan Umum Demo Kitabah</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="demo-faq" open>
+            <summary>
+              <span>Apa saja yang bisa dicoba di Demo Mini Kitabah ini?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Anda dapat mencoba langsung mengetik 4 ayat QS. Al-Ikhlas dengan pilihan Mode Latihan atau Uji Hafalan serta mode Gundul atau Harakat lengkap memakai tata letak keyboard virtual standar Kemenag RI.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="demo-faq">
+            <summary>
+              <span>Bagaimana cara membuka seluruh 114 surah dan 604 halaman Mushaf?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Seluruh 6.236 ayat, 114 surah, 604 halaman Mushaf 15 baris, 500 Kata Inti, Audio 41 Qari offline, dan Ruang Halaqah tersedia gratis tanpa iklan di aplikasi Android Qayyid (<code>com.qurankitabah</code>) pada Google Play Store.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="demo-faq">
+            <summary>
+              <span>Apakah demo web ini memerlukan koneksi server atau akun?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Tidak. Demo Kitabah ini berjalan 100% di browser perangkat Anda tanpa perlu login atau mengirim data ketikan ke server.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="brand" href="/">
+          <img src="/assets/img/logo-192.webp" width="38" height="38" alt="Logo Qayyid" />
+          <span>
+            Qayyid (قَيِّدْ)
+            <span class="brand-sub">com.qurankitabah</span>
+          </span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/500-kata-inti/">500 Kata Inti</a></li>
+          <li><a href="/metode-kitabah/">Metode Kitabah</a></li>
+          <li><a href="/privasi/">Privasi</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">Qayyid &mdash; Teks ayat bersumber dari Mushaf Standar Indonesia LPMQ Kemenag RI.</p>
+    </div>
+  </footer>
+</body>
+</html>

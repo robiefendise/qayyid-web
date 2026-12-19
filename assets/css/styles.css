@@ -1020,7 +1020,9 @@ code {
   }
 
   .feature-grid,
-  .mushaf-grid {
+  .mushaf-grid,
+  .hub-grid,
+  .stage-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1030,6 +1032,322 @@ code {
 
   .cta-banner {
     padding: 28px 20px;
+  }
+
+  .kbd-row {
+    gap: 4px;
+  }
+
+  .kbd-key {
+    min-width: 24px;
+    padding: 0 4px;
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- Hub Pillar Cards ---------- */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 150ms ease, box-shadow 180ms ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-2px);
+}
+
+.hub-card h3 {
+  margin: 4px 0 6px;
+  font-size: 1.08rem;
+  color: var(--text-heading);
+}
+
+.hub-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-body);
+}
+
+.hub-link-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--emerald-text);
+}
+
+/* ---------- Vocab Stage Cards & 48 Foundation Words Table ---------- */
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+
+.stage-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.stage-card h3 {
+  margin: 6px 0 4px;
+  font-size: 1.05rem;
+  color: var(--text-heading);
+}
+
+.stage-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.vocab-table th,
+.vocab-table td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+.vocab-ar {
+  font-family: var(--font-arabic);
+  font-size: 1.55rem;
+  line-height: 2.1;
+  color: var(--text-heading);
+  direction: rtl;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pos-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--emerald-soft);
+  color: var(--emerald-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ---------- Release Changelog Timeline ---------- */
+.release-list {
+  display: grid;
+  gap: 16px;
+}
+
+.release-item {
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.release-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.2rem;
+}
+
+.release-item ul {
+  margin: 0 0 0 20px;
+}
+
+/* ---------- Interactive Mini Kitabah Demo (/coba/) ---------- */
+.demo-shell {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  max-width: 880px;
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.seg-group {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  gap: 4px;
+}
+
+.seg-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-body);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--emerald-deep);
+  color: #FFFFFF;
+}
+
+.demo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--emerald-text);
+}
+
+.kitabah-stage {
+  padding: 26px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-parchment);
+  text-align: right;
+  margin-bottom: 16px;
+}
+
+.kitabah-ayah {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.95rem, 4.5vw, 2.55rem);
+  line-height: 2.35;
+  direction: rtl;
+  unicode-bidi: isolate;
+  word-spacing: 4px;
+}
+
+.k-ok {
+  color: #16A34A;
+}
+
+.k-err {
+  color: #DC2626;
+}
+
+.k-pend {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
+.k-hidden {
+  color: transparent;
+  text-shadow: 0 0 12px rgba(107, 114, 128, 0.28);
+}
+
+.kitabah-translation {
+  margin: 12px 0 0;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.kitabah-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kbd-wrap {
+  padding: 12px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  display: grid;
+  gap: 7px;
+  direction: rtl;
+  user-select: none;
+}
+
+.kbd-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.kbd-key {
+  flex: 1 1 0;
+  min-width: 28px;
+  max-width: 56px;
+  min-height: 46px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-family: var(--font-arabic);
+  font-size: 1.25rem;
+  line-height: 1;
+  box-shadow: 0 2px 0 rgba(20, 24, 22, 0.16);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kbd-key:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(20, 24, 22, 0.16);
+}
+
+.kbd-key-action {
+  flex: 1.4 1 0;
+  max-width: 96px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--emerald-soft);
+  color: var(--emerald-text);
+}
+
+.kbd-key-space {
+  flex: 4 1 0;
+  max-width: 260px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.demo-complete {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--emerald-soft);
+  color: var(--text-heading);
+  margin-top: 16px;
+}
+
+@media (max-width: 960px) {
+  .hub-grid,
+  .stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

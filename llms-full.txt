@@ -69,6 +69,17 @@ Catatan disambiguasi: Qayyid (`com.qurankitabah`) adalah aplikasi karya pengemba
 - Login (Email/Password atau Google Sign-In) bersifat opsional hanya untuk sinkronisasi progres Cloud Sync dan Leaderboard Mode Uji Hafalan.
 - Penghapusan akun dan seluruh data cloud dapat dilakukan langsung di dalam aplikasi (**Profil -> Hapus Akun**) atau lewat email ke `qayyidapp@gmail.com`.
 
+### H. Daftar Halaman Resmi Situs Qayyid (`https://qayyid.web.id`)
+- `/` — Beranda resmi & FAQ utama
+- `/coba/` — Demo interaktif Mini Kitabah QS. Al-Ikhlas di browser
+- `/metode-kitabah/` — Panduan metode Kitabah & standar keyboard Kemenag RI
+- `/500-kata-inti/` — Daftar 48 Kata Pondasi & kurikulum 500 Kata Inti (~92,11% cakupan)
+- `/ruang-halaqah/` — Panduan Ruang Halaqah Live hingga 50 peserta
+- `/susun-sambung-ayat/` — Panduan Susun Ayat, Sambung Ayat (MHQ), & Muraja'ah SRS
+- `/mushaf-kemenag/` — Detail Mushaf Kemenag, 4 Mode Baca, & atribusi sumber data terbuka
+- `/rilis/` — Catatan rilis resmi (`v2.0.0` hingga `v2.3.1` build 10)
+- `/privasi/` — Kebijakan Privasi & panduan penghapusan akun
+
 ---
 
 ## 4. English Overview (for International Search & AI Queries)
