@@ -30,8 +30,18 @@
   ];
 
   const ROW_HARAKAT = [
-    "\u064e", "\u0650", "\u064f", "\u0670", "\u0656", "\u0657", "\u0652",
-    "\u0651", "\u0653", "\u0623", "\u0625", "\u064b", "\u064d", "\u064c"
+    { ch: "\u064e", label: "Fathah" },
+    { ch: "\u0650", label: "Kasrah" },
+    { ch: "\u064f", label: "Dammah" },
+    { ch: "\u0670", label: "Fathah Berdiri" },
+    { ch: "\u0656", label: "Kasrah Berdiri" },
+    { ch: "\u0657", label: "Dammah Terbalik" },
+    { ch: "\u0652", label: "Sukun" },
+    { ch: "\u0651", label: "Tasydid" },
+    { ch: "\u0653", label: "Maddah" },
+    { ch: "\u064b", label: "Tanwin Fathah" },
+    { ch: "\u064d", label: "Tanwin Kasrah" },
+    { ch: "\u064c", label: "Tanwin Dammah" }
   ];
   const ROW_TOP = ["ج", "ح", "خ", "ه", "ع", "غ", "ف", "ق", "ث", "ص", "ض"];
   const ROW_MID = ["ط", "ك", "م", "ن", "ت", "ا", "ل", "ب", "ي", "س", "ش"];
@@ -138,37 +148,48 @@
     kbdEl.textContent = "";
     keyButtons.clear();
 
-    const rows = [];
     if (scriptMode === "harakat") {
-      rows.push(ROW_HARAKAT);
+      const harakatRow = document.createElement("div");
+      harakatRow.className = "kbd-row kbd-row-harakat";
+      ROW_HARAKAT.forEach((item) => {
+        // Pakai Tatweel penyangga ("ـ") agar harakat Kemenag tampil tajam seperti di Android
+        const btn = createKeyButton(`\u0640${item.ch}`, item.ch, "kbd-key-harakat");
+        btn.setAttribute("aria-label", item.label);
+        btn.setAttribute("title", item.label);
+        harakatRow.appendChild(btn);
+      });
+      kbdEl.appendChild(harakatRow);
     }
-    rows.push(ROW_TOP, ROW_MID, ROW_BOT);
 
-    rows.forEach((keys) => {
+    [ROW_TOP, ROW_MID].forEach((keys) => {
       const rowEl = document.createElement("div");
-      rowEl.className = "kbd-row";
+      rowEl.className = "kbd-row kbd-row-letters";
       keys.forEach((k) => {
-        if (k === "BACK") {
-          const btn = createKeyButton("Hapus", "BACK", "kbd-key-action");
-          btn.setAttribute("aria-label", "Hapus satu karakter");
-          rowEl.appendChild(btn);
-        } else {
-          // Sisipkan dotted circle pada harakat mandiri agar terbaca jelas di tombol
-          const isMark = /^[\u064b-\u0657\u0670]$/.test(k);
-          rowEl.appendChild(createKeyButton(isMark ? `\u25cc${k}` : k, k, ""));
-        }
+        rowEl.appendChild(createKeyButton(k, k, ""));
       });
       kbdEl.appendChild(rowEl);
     });
 
+    const botRow = document.createElement("div");
+    botRow.className = "kbd-row kbd-row-bot";
+    ROW_BOT.forEach((k) => {
+      if (k === "BACK") {
+        const btn = createKeyButton("⌫", "BACK", "kbd-key-action kbd-key-back");
+        btn.setAttribute("aria-label", "Hapus satu karakter");
+        btn.setAttribute("title", "Hapus");
+        botRow.appendChild(btn);
+      } else {
+        botRow.appendChild(createKeyButton(k, k, ""));
+      }
+    });
+    kbdEl.appendChild(botRow);
+
     const utilRow = document.createElement("div");
-    utilRow.className = "kbd-row";
-    if (scriptMode === "gundul") {
-      utilRow.appendChild(createKeyButton("أ", "أ", ""));
-      utilRow.appendChild(createKeyButton("إ", "إ", ""));
-    }
+    utilRow.className = "kbd-row kbd-row-util";
+    utilRow.appendChild(createKeyButton("أ", "أ", ""));
+    utilRow.appendChild(createKeyButton("إ", "إ", ""));
     utilRow.appendChild(createKeyButton("Spasi", " ", "kbd-key-space"));
-    const nextBtn = createKeyButton("Lanjut", "NEXT", "kbd-key-action");
+    const nextBtn = createKeyButton("Lanjut", "NEXT", "kbd-key-action kbd-key-enter");
     nextBtn.setAttribute("aria-label", "Lanjut ke ayat berikutnya");
     utilRow.appendChild(nextBtn);
     kbdEl.appendChild(utilRow);
